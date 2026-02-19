@@ -1,0 +1,1606 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Electronic Shop - Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      :root {
+        --bg: #f3f4f6;
+        --bg-soft: #e5e7eb;
+        --card: #ffffff;
+        --accent: #2563eb;
+        --accent-soft: rgba(37, 99, 235, 0.08);
+        --text: #111827;
+        --muted: #6b7280;
+        --danger: #dc2626;
+        --success: #16a34a;
+        --border: #e5e7eb;
+        --radius: 12px;
+        --shadow-soft: 0 10px 25px rgba(15, 23, 42, 0.08);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family:
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+      }
+
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      /* NAVBAR */
+
+      .navbar-root {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .navbar {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 10px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .nav-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .logo-dot {
+        width: 32px;
+        height: 32px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #2563eb, #22c55e);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        color: #ffffff;
+        font-size: 0.9rem;
+      }
+
+      .brand-title {
+        font-weight: 600;
+        font-size: 1.05rem;
+      }
+
+      .brand-sub {
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .nav-link {
+        padding: 6px 10px;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        border: 1px solid transparent;
+        color: var(--muted);
+        background: transparent;
+        cursor: pointer;
+      }
+
+      .nav-link:hover {
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+
+      .nav-link-primary {
+        background: var(--accent);
+        color: #ffffff;
+        border-color: var(--accent);
+      }
+
+      .nav-link-primary:hover {
+        filter: brightness(1.05);
+      }
+
+      .page {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 24px 16px 48px;
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin: 0 0 8px;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+        gap: 24px;
+        margin-top: 20px;
+        margin-bottom: 16px;
+      }
+
+      .hero-title {
+        font-size: 1.8rem;
+        font-weight: 700;
+      }
+
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        border-radius: 999px;
+        padding: 4px 10px;
+        font-size: 0.75rem;
+        margin-bottom: 8px;
+      }
+
+      .hero-list {
+        margin: 8px 0 0;
+        padding-left: 18px;
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+
+      .hero-card {
+        background: var(--card);
+        border-radius: var(--radius);
+        padding: 14px 16px;
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow-soft);
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+
+      .hero-metric-row {
+        display: flex;
+        gap: 12px;
+        margin-top: 8px;
+        flex-wrap: wrap;
+      }
+
+      .hero-chip {
+        padding: 4px 8px;
+        border-radius: 999px;
+        background: var(--bg-soft);
+        border: 1px solid var(--border);
+        font-size: 0.75rem;
+      }
+
+      .card {
+        background: var(--card);
+        border-radius: var(--radius);
+        padding: 16px 18px;
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow-soft);
+      }
+
+      .subtitle {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .section-title-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+
+      .section-title-row h2 {
+        margin: 0;
+      }
+
+      .section-title-row .muted {
+        margin: 0;
+      }
+
+      .btn-primary {
+        border-radius: 999px;
+        padding: 8px 16px;
+        border: none;
+        cursor: pointer;
+        font-size: 0.9rem;
+        font-weight: 500;
+        background: var(--accent);
+        color: #ffffff;
+      }
+
+      .btn-primary:hover {
+        filter: brightness(1.05);
+      }
+
+      .btn-ghost {
+        border-radius: 999px;
+        padding: 6px 12px;
+        border: 1px solid var(--border);
+        background: #f9fafb;
+        color: var(--muted);
+        font-size: 0.85rem;
+        cursor: pointer;
+      }
+
+      .btn-ghost:hover {
+        background: #e5e7eb;
+      }
+
+      .btn-danger {
+        background: var(--danger);
+        color: #ffffff;
+      }
+
+      .muted {
+        color: var(--muted);
+        font-size: 0.8rem;
+      }
+
+      .mt-2 {
+        margin-top: 8px;
+      }
+
+      .mt-3 {
+        margin-top: 12px;
+      }
+
+      .mt-4 {
+        margin-top: 16px;
+      }
+
+      .auth-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        gap: 24px;
+        margin-top: 20px;
+      }
+
+      .auth-left {
+        padding: 8px 0;
+      }
+
+      .auth-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-size: 0.75rem;
+        margin-bottom: 12px;
+      }
+
+      .auth-tabs {
+        display: inline-flex;
+        background: #f9fafb;
+        border-radius: 999px;
+        padding: 3px;
+        border: 1px solid var(--border);
+        margin-top: 16px;
+      }
+
+      .auth-tab {
+        border-radius: 999px;
+        padding: 6px 14px;
+        font-size: 0.85rem;
+        cursor: pointer;
+        border: none;
+        background: transparent;
+        color: var(--muted);
+      }
+
+      .auth-tab.active {
+        background: var(--accent);
+        color: #ffffff;
+      }
+
+      .form-group {
+        margin-top: 12px;
+      }
+
+      label {
+        display: block;
+        font-size: 0.85rem;
+        color: var(--muted);
+        margin-bottom: 4px;
+      }
+
+      input,
+      select {
+        width: 100%;
+        padding: 8px 10px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: #f9fafb;
+        color: var(--text);
+        font-size: 0.9rem;
+      }
+
+      input:focus,
+      select:focus {
+        outline: 1px solid var(--accent);
+        border-color: var(--accent);
+        background: #ffffff;
+      }
+
+      pre {
+        background: #f9fafb;
+        color: #111827;
+        padding: 10px;
+        border-radius: 8px;
+        font-size: 0.8rem;
+        overflow-x: auto;
+        border: 1px solid var(--border);
+      }
+
+      .app-shell {
+        margin-top: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
+        font-size: 0.8rem;
+        color: #1d4ed8;
+      }
+
+      .flex {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 14px;
+        margin-top: 12px;
+      }
+
+      .metric {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .metric-label {
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+
+      .metric-value {
+        font-size: 1.3rem;
+        font-weight: 600;
+      }
+
+      .metric-tag {
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.85rem;
+        margin-top: 6px;
+      }
+
+      th,
+      td {
+        border-bottom: 1px solid var(--border);
+        padding: 6px 4px;
+        text-align: left;
+      }
+
+      th {
+        color: var(--muted);
+        font-weight: 500;
+      }
+
+      .pill-danger {
+        display: inline-flex;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: rgba(220, 38, 38, 0.08);
+        color: #b91c1c;
+        font-size: 0.7rem;
+      }
+
+      /* PRODUCT CARDS */
+
+      .product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 14px;
+        margin-top: 8px;
+      }
+
+      .product-card {
+        background: #ffffff;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow-soft);
+        padding: 10px 10px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .product-image {
+        border-radius: 10px;
+        background: linear-gradient(135deg, #e5e7eb, #f9fafb);
+        height: 120px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+
+      .product-title-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 6px;
+        align-items: flex-start;
+      }
+
+      .product-title {
+        font-weight: 600;
+        font-size: 0.95rem;
+      }
+
+      .product-chip-shop {
+        font-size: 0.7rem;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: #eff6ff;
+        color: #1d4ed8;
+        white-space: nowrap;
+      }
+
+      .product-meta {
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+
+      .product-price {
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--accent);
+      }
+
+      .product-footer {
+        margin-top: 4px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+
+      .product-stock {
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+
+      .product-whatsapp-btn {
+        padding: 6px 10px;
+        font-size: 0.8rem;
+      }
+
+      .role-grid {
+        margin-top: 20px;
+      }
+
+      .role-tag {
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+
+      @media (max-width: 960px) {
+        .hero {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .auth-layout {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .topbar {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .navbar {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .nav-links {
+          width: 100%;
+          justify-content: flex-start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <div class="navbar-root">
+      <div class="navbar">
+        <div class="nav-left">
+          <div class="logo-dot">E</div>
+          <div>
+            <div class="brand-title">Electronic Shop Manager</div>
+            <div class="brand-sub">Multi-boutiques • Go • PostgreSQL</div>
+          </div>
+        </div>
+        <div class="nav-links">
+          <button class="nav-link" onclick="scrollToSection('public-catalog')">
+            Catalogue public
+          </button>
+          <button class="nav-link" onclick="scrollToSection('auth-container')">
+            Login / Register
+          </button>
+          <button class="nav-link" onclick="scrollToSection('app-container')">
+            Dashboard
+          </button>
+          <button
+            class="nav-link nav-link-primary"
+            onclick="window.open('/swagger/index.html', '_blank')"
+          >
+            Swagger API
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="page">
+      <!-- HERO / HOME -->
+      <section class="hero">
+        <div>
+          <div class="hero-badge">
+            🔌 Gestion complète des boutiques électroniques
+          </div>
+          <h1 class="hero-title">Pilotez vos shops, du stock au profit.</h1>
+          <p class="subtitle">
+            Cette interface montre le fonctionnement de l’API Go : multi-tenant
+            strict, rôles (SuperAdmin, Admin, User), dashboard de profits,
+            transactions et catalogue public pour les clients.
+          </p>
+          <ul class="hero-list">
+            <li>🧩 Multi-boutiques totalement isolées (shop_id par JWT)</li>
+            <li>🔐 Permissions et rôles sur chaque écran</li>
+            <li>📊 Dashboard des ventes, dépenses et profit net</li>
+            <li>🛒 Catalogue public avec contact WhatsApp direct</li>
+          </ul>
+          <div class="hero-metric-row">
+            <div class="hero-chip">Backend : Go + Chi + PostgreSQL</div>
+            <div class="hero-chip">Docs : Swagger OpenAPI 3</div>
+            <div class="hero-chip">Auth : JWT (HS256)</div>
+          </div>
+        </div>
+        <div class="hero-card">
+          <strong>Mode démo rapide :</strong>
+          <ol class="hero-list" style="margin-top: 6px">
+            <li>
+              Crée un shop via <strong>Register</strong> ou connecte-toi avec un
+              compte existant (SuperAdmin/Admin/User).
+            </li>
+            <li>
+              En tant que <strong>SuperAdmin</strong>, tu vois tout : dashboard,
+              transactions, utilisateurs.
+            </li>
+            <li>
+              En tant qu’<strong>Admin</strong>, tu gères les produits et les
+              transactions + dashboard.
+            </li>
+            <li>
+              En tant que <strong>User</strong>, tu vois uniquement les produits
+              de ta boutique.
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ROLES SHORT EXPLAIN -->
+      <section class="grid role-grid">
+        <div class="card">
+          <div class="role-tag">👑 SuperAdmin</div>
+          <p class="muted">
+            Voit tout sur l’application : produits, transactions, dashboard
+            complet, gestion des utilisateurs du shop.
+          </p>
+        </div>
+        <div class="card">
+          <div class="role-tag">🧑‍💼 Admin</div>
+          <p class="muted">
+            Gère les produits et les transactions, accède au dashboard, mais ne
+            voit pas les prix d’achat.
+          </p>
+        </div>
+        <div class="card">
+          <div class="role-tag">👨‍💻 User</div>
+          <p class="muted">
+            Accès en lecture seule aux produits de la boutique. Ne peut pas
+            modifier les données.
+          </p>
+        </div>
+      </section>
+
+      <!-- CATALOGUE PUBLIC -->
+      <section id="public-catalog" class="card" style="margin-top: 24px">
+        <div class="section-title-row">
+          <div>
+            <h2>Catalogue public</h2>
+            <p class="muted">
+              Tous les produits visibles pour les clients, sans
+              authentification.
+            </p>
+          </div>
+          <button class="btn-primary" onclick="loadPublicCatalog()">
+            Actualiser
+          </button>
+        </div>
+
+        <div id="public-products-grid" class="product-grid"></div>
+
+        <p class="muted mt-2">
+          Un client peut cliquer sur WhatsApp pour discuter directement avec le
+          gérant :
+          <strong>+33 7 67 88 18 72</strong>.
+        </p>
+      </section>
+
+      <!-- AUTH -->
+      <div id="auth-container">
+        <div class="auth-layout card">
+          <div class="auth-left">
+            <div class="auth-pill">🔐 JWT & isolation multi-tenant</div>
+            <h2>Connexion / Inscription</h2>
+            <p class="subtitle">
+              Chaque utilisateur appartient à un shop. Les données ne sortent
+              jamais de sa boutique.
+            </p>
+
+            <div class="auth-tabs mt-3">
+              <button
+                class="auth-tab active"
+                id="tab-login"
+                onclick="switchAuthTab('login')"
+              >
+                Login
+              </button>
+              <button
+                class="auth-tab"
+                id="tab-register"
+                onclick="switchAuthTab('register')"
+              >
+                Register
+              </button>
+            </div>
+
+            <!-- Login form -->
+            <div id="login-form" class="mt-3">
+              <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="login-email" value="admin@a.com" />
+              </div>
+              <div class="form-group">
+                <label>Mot de passe</label>
+                <input type="password" id="login-password" value="1234" />
+              </div>
+              <div class="form-group mt-3">
+                <button class="btn-primary" onclick="handleLogin()">
+                  Se connecter
+                </button>
+              </div>
+              <p class="muted mt-2">
+                Utilise un compte existant (SuperAdmin/Admin/User) ou crée un
+                nouveau shop via Register.
+              </p>
+            </div>
+
+            <!-- Register form -->
+            <div id="register-form" class="mt-3" style="display: none">
+              <div class="form-group">
+                <label>Nom du shop</label>
+                <input type="text" id="reg-shop" value="Shop Demo" />
+              </div>
+              <div class="form-group">
+                <label>Nom</label>
+                <input type="text" id="reg-name" value="Boss Demo" />
+              </div>
+              <div class="form-group">
+                <label>Email</label>
+                <input
+                  type="email"
+                  id="reg-email"
+                  value="bossdemo@example.com"
+                />
+              </div>
+              <div class="form-group">
+                <label>Mot de passe</label>
+                <input type="password" id="reg-password" value="1234" />
+              </div>
+              <div class="form-group">
+                <label>Rôle initial</label>
+                <select id="reg-role">
+                  <option value="SuperAdmin">SuperAdmin</option>
+                  <option value="Admin">Admin</option>
+                  <option value="User">User</option>
+                </select>
+              </div>
+              <div class="form-group mt-3">
+                <button class="btn-primary" onclick="handleRegister()">
+                  Créer le shop & compte
+                </button>
+              </div>
+              <p class="muted mt-2">
+                Register crée un <strong>nouveau shop</strong> + le premier
+                utilisateur associé.
+              </p>
+            </div>
+          </div>
+
+          <div class="card" style="background: #f9fafb">
+            <h3>Infos techniques (démo)</h3>
+            <p class="muted">Cette interface appelle directement l’API Go :</p>
+            <ul class="muted">
+              <li>POST <code>/login</code> pour récupérer le JWT</li>
+              <li>GET/POST <code>/products</code> pour les produits</li>
+              <li>
+                GET/POST <code>/transactions</code> pour les ventes/dépenses
+              </li>
+              <li>GET <code>/reports/dashboard</code> pour les stats</li>
+              <li>
+                GET <code>/public/products</code> pour le catalogue public
+              </li>
+            </ul>
+            <p class="muted">
+              Le <code>shopID</code> n’est jamais envoyé par le front, il est
+              extrait du token JWT sur le backend.
+            </p>
+            <p class="muted mt-2">Réponse brute actuelle :</p>
+            <pre id="auth-debug">{ }</pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- APP -->
+      <div id="app-container" style="display: none">
+        <div class="app-shell">
+          <div class="card topbar">
+            <div class="flex">
+              <div class="chip">👤 <span id="chip-user">User</span></div>
+              <div class="chip">🏪 Shop ID: <span id="chip-shop">-</span></div>
+              <div class="chip">🛡 Rôle: <span id="chip-role">-</span></div>
+            </div>
+            <div class="flex">
+              <button
+                class="btn-ghost"
+                onclick="switchView('dashboard')"
+                id="nav-dashboard"
+              >
+                Dashboard
+              </button>
+              <button
+                class="btn-ghost"
+                onclick="switchView('products')"
+                id="nav-products"
+              >
+                Produits
+              </button>
+              <button
+                class="btn-ghost"
+                onclick="switchView('transactions')"
+                id="nav-transactions"
+              >
+                Transactions
+              </button>
+              <button
+                class="btn-ghost"
+                onclick="switchView('users')"
+                id="nav-users"
+              >
+                Utilisateurs
+              </button>
+              <button class="btn-ghost" onclick="handleLogout()">
+                Déconnexion
+              </button>
+            </div>
+          </div>
+
+          <!-- Dashboard -->
+          <div id="view-dashboard" class="card">
+            <div class="section-title-row">
+              <div>
+                <h2>Dashboard</h2>
+                <p class="muted">Ventes, dépenses, profits & stock faible</p>
+              </div>
+              <button class="btn-primary" onclick="loadDashboard()">
+                Actualiser
+              </button>
+            </div>
+
+            <div id="dashboard-guest" class="muted">
+              Seuls <strong>Admin</strong> et <strong>SuperAdmin</strong> voient
+              ce dashboard. User a uniquement accès aux produits.
+            </div>
+
+            <div id="dashboard-content" style="display: none">
+              <div class="grid">
+                <div class="card metric">
+                  <span class="metric-label">Total ventes</span>
+                  <span class="metric-value" id="met-sales">0</span>
+                  <span class="metric-tag">
+                    Somme des transactions type <code>Sale</code>
+                  </span>
+                </div>
+                <div class="card metric">
+                  <span class="metric-label">Total dépenses</span>
+                  <span class="metric-value" id="met-expenses">0</span>
+                  <span class="metric-tag">
+                    Somme des <code>Expense</code> + <code>Withdrawal</code>
+                  </span>
+                </div>
+                <div class="card metric">
+                  <span class="metric-label">COGS</span>
+                  <span class="metric-value" id="met-cogs">0</span>
+                  <span class="metric-tag">Coût des produits vendus</span>
+                </div>
+                <div class="card metric">
+                  <span class="metric-label">Profit net</span>
+                  <span class="metric-value" id="met-profit">0</span>
+                  <span class="metric-tag"> Ventes - dépenses - COGS </span>
+                </div>
+              </div>
+
+              <div class="mt-4">
+                <h3>Stock faible (&lt; 5)</h3>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Produit</th>
+                      <th>Stock</th>
+                    </tr>
+                  </thead>
+                  <tbody id="low-stock-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Products -->
+          <div id="view-products" class="card" style="display: none">
+            <div class="section-title-row">
+              <div>
+                <h2>Produits du shop</h2>
+                <p class="muted">Produits de la boutique actuelle</p>
+              </div>
+              <button class="btn-primary" onclick="loadProducts()">
+                Recharger
+              </button>
+            </div>
+
+            <div
+              id="product-form-wrapper"
+              class="card"
+              style="background: #f9fafb; margin-bottom: 12px"
+            >
+              <h3>Créer un produit</h3>
+              <p id="product-form-note" class="muted">
+                SuperAdmin / Admin peuvent créer des produits. User a accès
+                uniquement en lecture.
+              </p>
+              <div class="grid">
+                <div class="form-group">
+                  <label>Nom</label>
+                  <input type="text" id="p-name" value="Keyboard" />
+                </div>
+                <div class="form-group">
+                  <label>Catégorie</label>
+                  <input type="text" id="p-category" value="Accessory" />
+                </div>
+                <div class="form-group">
+                  <label>Prix d'achat</label>
+                  <input type="number" id="p-purchase" value="10" />
+                </div>
+                <div class="form-group">
+                  <label>Prix de vente</label>
+                  <input type="number" id="p-selling" value="20" />
+                </div>
+                <div class="form-group">
+                  <label>Stock</label>
+                  <input type="number" id="p-stock" value="5" />
+                </div>
+              </div>
+              <div class="mt-3">
+                <button
+                  class="btn-primary"
+                  onclick="createProduct()"
+                  id="btn-create-product"
+                >
+                  Créer
+                </button>
+              </div>
+            </div>
+
+            <!-- Produits du shop en cartes -->
+            <div id="products-grid" class="product-grid"></div>
+          </div>
+
+          <!-- Transactions -->
+          <div id="view-transactions" class="card" style="display: none">
+            <div class="section-title-row">
+              <div>
+                <h2>Transactions</h2>
+                <p class="muted">Ventes, dépenses, retraits</p>
+              </div>
+              <button class="btn-primary" onclick="loadTransactions()">
+                Recharger
+              </button>
+            </div>
+
+            <div class="card" style="background: #f9fafb; margin-bottom: 12px">
+              <h3>Créer une transaction</h3>
+              <div class="grid">
+                <div class="form-group">
+                  <label>Type</label>
+                  <select id="t-type" onchange="onTypeChange()">
+                    <option value="Sale">Sale</option>
+                    <option value="Expense">Expense</option>
+                    <option value="Withdrawal">Withdrawal</option>
+                  </select>
+                </div>
+                <div class="form-group" id="t-product-wrapper">
+                  <label>Produit (pour Sale)</label>
+                  <select id="t-product">
+                    <option value="">-- Choisir un produit --</option>
+                  </select>
+                </div>
+                <div class="form-group" id="t-qty-wrapper">
+                  <label>Quantité (pour Sale)</label>
+                  <input type="number" id="t-qty" value="1" />
+                </div>
+                <div class="form-group">
+                  <label>Montant</label>
+                  <input type="number" id="t-amount" value="0" />
+                </div>
+              </div>
+              <div class="mt-3">
+                <button class="btn-primary" onclick="createTransaction()">
+                  Valider
+                </button>
+              </div>
+            </div>
+
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Type</th>
+                  <th>Produit ID</th>
+                  <th>Quantité</th>
+                  <th>Montant</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody id="transactions-body"></tbody>
+            </table>
+          </div>
+
+          <!-- Users -->
+          <div id="view-users" class="card" style="display: none">
+            <div class="section-title-row">
+              <div>
+                <h2>Utilisateurs du shop</h2>
+                <p class="muted">
+                  Gestion des utilisateurs (SuperAdmin uniquement)
+                </p>
+              </div>
+              <button class="btn-primary" onclick="loadUsers()">
+                Recharger
+              </button>
+            </div>
+
+            <div class="card" style="background: #f9fafb; margin-bottom: 12px">
+              <h3>Créer un utilisateur</h3>
+              <div class="grid">
+                <div class="form-group">
+                  <label>Nom</label>
+                  <input type="text" id="u-name" value="New User" />
+                </div>
+                <div class="form-group">
+                  <label>Email</label>
+                  <input
+                    type="email"
+                    id="u-email"
+                    value="newuser@example.com"
+                  />
+                </div>
+                <div class="form-group">
+                  <label>Mot de passe</label>
+                  <input type="password" id="u-password" value="1234" />
+                </div>
+                <div class="form-group">
+                  <label>Rôle</label>
+                  <select id="u-role">
+                    <option value="Admin">Admin</option>
+                    <option value="User">User</option>
+                    <option value="SuperAdmin">SuperAdmin</option>
+                  </select>
+                </div>
+              </div>
+              <div class="mt-3">
+                <button class="btn-primary" onclick="createUser()">
+                  Créer l'utilisateur
+                </button>
+              </div>
+            </div>
+
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Nom</th>
+                  <th>Email</th>
+                  <th>Rôle</th>
+                  <th>Shop</th>
+                </tr>
+              </thead>
+              <tbody id="users-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const baseUrl = window.location.origin;
+      let authState = {
+        token: "",
+        role: "",
+        shopID: null,
+        userID: null,
+      };
+
+      function scrollToSection(id) {
+        const el = document.getElementById(id);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+
+      function switchAuthTab(tab) {
+        const loginForm = document.getElementById("login-form");
+        const registerForm = document.getElementById("register-form");
+        const tabLogin = document.getElementById("tab-login");
+        const tabRegister = document.getElementById("tab-register");
+
+        if (tab === "login") {
+          loginForm.style.display = "";
+          registerForm.style.display = "none";
+          tabLogin.classList.add("active");
+          tabRegister.classList.remove("active");
+        } else {
+          loginForm.style.display = "none";
+          registerForm.style.display = "";
+          tabLogin.classList.remove("active");
+          tabRegister.classList.add("active");
+        }
+      }
+
+      async function handleRegister() {
+        const shopName = document.getElementById("reg-shop").value;
+        const name = document.getElementById("reg-name").value;
+        const email = document.getElementById("reg-email").value;
+        const password = document.getElementById("reg-password").value;
+        const role = document.getElementById("reg-role").value;
+
+        const payload = { shopName, name, email, password, role };
+        try {
+          const res = await fetch(baseUrl + "/register", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          const text = await res.text();
+          document.getElementById("auth-debug").textContent = text;
+
+          if (!res.ok) {
+            alert("Erreur register: " + text);
+            return;
+          }
+
+          const data = JSON.parse(text);
+          setAuth(data);
+        } catch (err) {
+          document.getElementById("auth-debug").textContent =
+            "Erreur JS: " + err;
+        }
+      }
+
+      async function handleLogin() {
+        const email = document.getElementById("login-email").value;
+        const password = document.getElementById("login-password").value;
+
+        const payload = { email, password };
+        try {
+          const res = await fetch(baseUrl + "/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          const text = await res.text();
+          document.getElementById("auth-debug").textContent = text;
+
+          if (!res.ok) {
+            alert("Erreur login: " + text);
+            return;
+          }
+
+          const data = JSON.parse(text);
+          setAuth(data);
+        } catch (err) {
+          document.getElementById("auth-debug").textContent =
+            "Erreur JS: " + err;
+        }
+      }
+
+      function setAuth(data) {
+        authState.token = data.token;
+        authState.role = data.role;
+        authState.shopID = data.shopID;
+        authState.userID = data.userID;
+
+        document.getElementById("chip-user").textContent = "ID " + data.userID;
+        document.getElementById("chip-shop").textContent = data.shopID;
+        document.getElementById("chip-role").textContent = data.role;
+
+        document.getElementById("auth-container").style.display = "none";
+        document.getElementById("app-container").style.display = "";
+
+        const isSuperAdmin = data.role === "SuperAdmin";
+        const isAdmin = data.role === "Admin";
+        const isUser = data.role === "User";
+        const canSeeDashboard = isSuperAdmin || isAdmin;
+
+        document.getElementById("nav-users").style.display = isSuperAdmin
+          ? ""
+          : "none";
+        document.getElementById("dashboard-guest").style.display =
+          canSeeDashboard ? "none" : "";
+        document.getElementById("dashboard-content").style.display =
+          canSeeDashboard ? "" : "none";
+
+        const productFormWrapper = document.getElementById(
+          "product-form-wrapper",
+        );
+        const productNote = document.getElementById("product-form-note");
+        const btnCreateProduct = document.getElementById("btn-create-product");
+
+        if (isUser) {
+          productFormWrapper.style.opacity = 0.45;
+          btnCreateProduct.disabled = true;
+          productNote.textContent =
+            "User a un accès en lecture seule. Création de produits désactivée.";
+        } else {
+          productFormWrapper.style.opacity = 1;
+          btnCreateProduct.disabled = false;
+          productNote.textContent =
+            "SuperAdmin / Admin peuvent créer des produits. User a accès en lecture seule.";
+        }
+
+        switchView("dashboard");
+        if (canSeeDashboard) {
+          loadDashboard();
+        }
+        loadProducts();
+        if (!isUser) {
+          loadTransactions();
+        }
+        if (isSuperAdmin) {
+          loadUsers();
+        }
+        scrollToSection("app-container");
+      }
+
+      function handleLogout() {
+        authState = { token: "", role: "", shopID: null, userID: null };
+        document.getElementById("app-container").style.display = "none";
+        document.getElementById("auth-container").style.display = "";
+        document.getElementById("auth-debug").textContent = "{ }";
+        scrollToSection("auth-container");
+      }
+
+      function switchView(view) {
+        const views = ["dashboard", "products", "transactions", "users"];
+        views.forEach((v) => {
+          const block = document.getElementById("view-" + v);
+          if (block) {
+            block.style.display = v === view ? "" : "none";
+          }
+          const nav = document.getElementById("nav-" + v);
+          if (nav) {
+            nav.classList.toggle("active", v === view);
+          }
+        });
+      }
+
+      async function apiRequest(method, path, body) {
+        const headers = {};
+        if (body) headers["Content-Type"] = "application/json";
+        if (authState.token)
+          headers["Authorization"] = "Bearer " + authState.token;
+
+        const res = await fetch(baseUrl + path, {
+          method,
+          headers,
+          body: body ? JSON.stringify(body) : undefined,
+        });
+
+        const text = await res.text();
+        let data;
+        try {
+          data = text ? JSON.parse(text) : null;
+        } catch {
+          data = text;
+        }
+        if (!res.ok) {
+          throw new Error(
+            typeof data === "string" ? data : JSON.stringify(data),
+          );
+        }
+        return data;
+      }
+
+      async function loadProducts() {
+        try {
+          const products = await apiRequest("GET", "/products");
+
+          const grid = document.getElementById("products-grid");
+          grid.innerHTML = "";
+
+          products.forEach((p) => {
+            const card = document.createElement("div");
+            card.className = "product-card";
+
+            const image = document.createElement("div");
+            image.className = "product-image";
+            image.textContent = "Zone image produit";
+
+            const titleRow = document.createElement("div");
+            titleRow.className = "product-title-row";
+
+            const title = document.createElement("div");
+            title.className = "product-title";
+            title.textContent = p.name;
+
+            const chip = document.createElement("div");
+            chip.className = "product-chip-shop";
+            chip.textContent = "Shop #" + authState.shopID;
+
+            titleRow.appendChild(title);
+            titleRow.appendChild(chip);
+
+            const meta = document.createElement("div");
+            meta.className = "product-meta";
+            meta.textContent = (p.category || "Sans catégorie") + "";
+
+            const price = document.createElement("div");
+            price.className = "product-price";
+            price.textContent = p.sellingPrice + " €";
+
+            const footer = document.createElement("div");
+            footer.className = "product-footer";
+
+            const stock = document.createElement("div");
+            stock.className = "product-stock";
+            stock.textContent = "Stock : " + p.stock;
+
+            footer.appendChild(stock);
+
+            card.appendChild(image);
+            card.appendChild(titleRow);
+            card.appendChild(meta);
+            card.appendChild(price);
+            card.appendChild(footer);
+
+            grid.appendChild(card);
+          });
+
+          // Alimenter le select pour les transactions
+          const select = document.getElementById("t-product");
+          if (select) {
+            select.innerHTML = `<option value="">-- Choisir un produit --</option>`;
+            products.forEach((p) => {
+              const opt = document.createElement("option");
+              opt.value = p.id;
+              opt.textContent = `${p.id} - ${p.name}`;
+              select.appendChild(opt);
+            });
+          }
+        } catch (err) {
+          alert("Erreur chargement produits: " + err.message);
+        }
+      }
+
+      async function createProduct() {
+        try {
+          const body = {
+            name: document.getElementById("p-name").value,
+            category: document.getElementById("p-category").value,
+            purchasePrice: parseFloat(
+              document.getElementById("p-purchase").value,
+            ),
+            sellingPrice: parseFloat(
+              document.getElementById("p-selling").value,
+            ),
+            stock: parseInt(document.getElementById("p-stock").value, 10),
+          };
+          await apiRequest("POST", "/products", body);
+          await loadProducts();
+          alert("Produit créé !");
+        } catch (err) {
+          alert("Erreur création produit: " + err.message);
+        }
+      }
+
+      async function loadDashboard() {
+        if (authState.role !== "SuperAdmin" && authState.role !== "Admin")
+          return;
+        try {
+          const data = await apiRequest("GET", "/reports/dashboard");
+          document.getElementById("met-sales").textContent =
+            data.totalSales.toFixed(2);
+          document.getElementById("met-expenses").textContent =
+            data.totalExpenses.toFixed(2);
+          document.getElementById("met-cogs").textContent =
+            data.cogs.toFixed(2);
+          document.getElementById("met-profit").textContent =
+            data.netProfit.toFixed(2);
+
+          const tbody = document.getElementById("low-stock-body");
+          tbody.innerHTML = "";
+          data.lowStockItems.forEach((item) => {
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+              <td>${item.id}</td>
+              <td>${item.name}</td>
+              <td>
+                ${item.stock} ${
+                  item.stock < 5 ? '<span class="pill-danger">Low</span>' : ""
+                }
+              </td>
+            `;
+            tbody.appendChild(tr);
+          });
+        } catch (err) {
+          alert("Erreur dashboard: " + err.message);
+        }
+      }
+
+      function onTypeChange() {
+        const type = document.getElementById("t-type").value;
+        const prodWrap = document.getElementById("t-product-wrapper");
+        const qtyWrap = document.getElementById("t-qty-wrapper");
+        if (type === "Sale") {
+          prodWrap.style.display = "";
+          qtyWrap.style.display = "";
+        } else {
+          prodWrap.style.display = "none";
+          qtyWrap.style.display = "none";
+        }
+      }
+
+      async function createTransaction() {
+        try {
+          const type = document.getElementById("t-type").value;
+          const amount = parseFloat(document.getElementById("t-amount").value);
+          let body = { type, amount };
+
+          if (type === "Sale") {
+            const productID = document.getElementById("t-product").value;
+            const qty = parseInt(document.getElementById("t-qty").value, 10);
+            body.productID = productID ? parseInt(productID, 10) : null;
+            body.quantity = qty;
+          }
+
+          await apiRequest("POST", "/transactions", body);
+          await loadTransactions();
+          await loadProducts();
+          if (authState.role === "SuperAdmin" || authState.role === "Admin") {
+            await loadDashboard();
+          }
+          alert("Transaction créée !");
+        } catch (err) {
+          alert("Erreur transaction: " + err.message);
+        }
+      }
+
+      async function loadTransactions() {
+        try {
+          const data = await apiRequest("GET", "/transactions");
+          const tbody = document.getElementById("transactions-body");
+          tbody.innerHTML = "";
+          data.forEach((t) => {
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+              <td>${t.id}</td>
+              <td>${t.type}</td>
+              <td>${t.productID ?? ""}</td>
+              <td>${t.quantity ?? ""}</td>
+              <td>${t.amount}</td>
+              <td>${t.createdAt}</td>
+            `;
+            tbody.appendChild(tr);
+          });
+        } catch (err) {
+          alert("Erreur chargement transactions: " + err.message);
+        }
+      }
+
+      async function loadUsers() {
+        if (authState.role !== "SuperAdmin") return;
+        try {
+          const data = await apiRequest("GET", "/users");
+          const tbody = document.getElementById("users-body");
+          tbody.innerHTML = "";
+          data.forEach((u) => {
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+              <td>${u.id}</td>
+              <td>${u.name}</td>
+              <td>${u.email}</td>
+              <td>${u.role}</td>
+              <td>${u.shopID}</td>
+            `;
+            tbody.appendChild(tr);
+          });
+        } catch (err) {
+          alert("Erreur chargement users: " + err.message);
+        }
+      }
+
+      async function createUser() {
+        try {
+          const body = {
+            name: document.getElementById("u-name").value,
+            email: document.getElementById("u-email").value,
+            password: document.getElementById("u-password").value,
+            role: document.getElementById("u-role").value,
+          };
+          await apiRequest("POST", "/users", body);
+          await loadUsers();
+          alert("Utilisateur créé !");
+        } catch (err) {
+          alert("Erreur création user: " + err.message);
+        }
+      }
+
+      // Catalogue public (sans auth)
+      async function loadPublicCatalog() {
+        try {
+          const res = await fetch(baseUrl + "/public/products");
+          const data = await res.json();
+          const grid = document.getElementById("public-products-grid");
+          grid.innerHTML = "";
+
+          data.forEach((p) => {
+            const card = document.createElement("div");
+            card.className = "product-card";
+
+            const image = document.createElement("div");
+            image.className = "product-image";
+            image.textContent = "Image produit (à venir)";
+
+            const titleRow = document.createElement("div");
+            titleRow.className = "product-title-row";
+
+            const title = document.createElement("div");
+            title.className = "product-title";
+            title.textContent = p.name;
+
+            const chip = document.createElement("div");
+            chip.className = "product-chip-shop";
+            chip.textContent = p.shopName;
+
+            titleRow.appendChild(title);
+            titleRow.appendChild(chip);
+
+            const meta = document.createElement("div");
+            meta.className = "product-meta";
+            meta.textContent = (p.category || "Sans catégorie") + "";
+
+            const price = document.createElement("div");
+            price.className = "product-price";
+            price.textContent = p.sellingPrice + " €";
+
+            const footer = document.createElement("div");
+            footer.className = "product-footer";
+
+            const stock = document.createElement("div");
+            stock.className = "product-stock";
+            stock.textContent = "Stock : " + (p.stock ?? "-");
+
+            const btn = document.createElement("button");
+            btn.className = "btn-primary product-whatsapp-btn";
+            btn.textContent = "WhatsApp";
+            btn.addEventListener("click", () =>
+              contactWhatsApp(p.name, p.shopName),
+            );
+
+            footer.appendChild(stock);
+            footer.appendChild(btn);
+
+            card.appendChild(image);
+            card.appendChild(titleRow);
+            card.appendChild(meta);
+            card.appendChild(price);
+            card.appendChild(footer);
+
+            grid.appendChild(card);
+          });
+        } catch (err) {
+          console.error("Erreur catalogue public:", err);
+        }
+      }
+
+      function contactWhatsApp(productName, shopName) {
+        const message = encodeURIComponent(
+          "Bonjour, je suis intéressé par le produit: " +
+            productName +
+            " (boutique: " +
+            shopName +
+            ")",
+        );
+        window.open("https://wa.me/33767881872?text=" + message, "_blank");
+      }
+
+      onTypeChange();
+      loadPublicCatalog();
+    </script>
+  </body>
+</html>

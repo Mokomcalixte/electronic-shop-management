@@ -1,0 +1,421 @@
+basePath: /
+definitions:
+  handlers.AuthResponse:
+    properties:
+      role:
+        type: string
+      shopID:
+        type: integer
+      token:
+        type: string
+      userID:
+        type: integer
+    type: object
+  handlers.CreateUserRequest:
+    properties:
+      email:
+        type: string
+      name:
+        type: string
+      password:
+        type: string
+      role:
+        type: string
+    type: object
+  handlers.DashboardResponse:
+    properties:
+      cogs:
+        type: number
+      lowStockItems:
+        items:
+          $ref: '#/definitions/handlers.LowStockProduct'
+        type: array
+      netProfit:
+        type: number
+      totalExpenses:
+        type: number
+      totalSales:
+        type: number
+    type: object
+  handlers.IDResponse:
+    properties:
+      id:
+        type: integer
+    type: object
+  handlers.LoginRequest:
+    properties:
+      email:
+        type: string
+      password:
+        type: string
+    type: object
+  handlers.LowStockProduct:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+      stock:
+        type: integer
+    type: object
+  handlers.Product:
+    properties:
+      category:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      purchasePrice:
+        type: number
+      sellingPrice:
+        type: number
+      stock:
+        type: integer
+    type: object
+  handlers.ProductPublic:
+    properties:
+      category:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      sellingPrice:
+        type: number
+      stock:
+        type: integer
+    type: object
+  handlers.RegisterRequest:
+    properties:
+      email:
+        type: string
+      name:
+        type: string
+      password:
+        type: string
+      role:
+        description: SuperAdmin/Admin/Staff
+        type: string
+      shopName:
+        type: string
+    type: object
+  handlers.Transaction:
+    properties:
+      amount:
+        type: number
+      createdAt:
+        type: string
+      id:
+        type: integer
+      productID:
+        type: integer
+      quantity:
+        type: integer
+      type:
+        type: string
+    type: object
+  handlers.TransactionRequest:
+    properties:
+      amount:
+        type: number
+      productID:
+        description: nullable
+        type: integer
+      quantity:
+        description: nullable
+        type: integer
+      type:
+        description: Sale, Expense, Withdrawal
+        type: string
+    type: object
+  handlers.UserResponse:
+    properties:
+      email:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      role:
+        type: string
+      shopID:
+        type: integer
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: Secure Multi-Tenant Electronic Shop Management API in Go.
+  title: Electronic Shop Management System API
+  version: "1.0"
+paths:
+  /health:
+    get:
+      description: Check if API is running
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Health check
+      tags:
+      - System
+  /login:
+    post:
+      consumes:
+      - application/json
+      description: Authenticate user and return JWT
+      parameters:
+      - description: Login payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.LoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.AuthResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            type: string
+      summary: Login
+      tags:
+      - Auth
+  /products:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/handlers.ProductPublic'
+            type: array
+      security:
+      - BearerAuth: []
+      summary: List products
+      tags:
+      - Products
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Product payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.Product'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.Product'
+        "400":
+          description: Bad Request
+          schema:
+            type: string
+      security:
+      - BearerAuth: []
+      summary: Create product
+      tags:
+      - Products
+  /products/{id}:
+    delete:
+      parameters:
+      - description: Product ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: No Content
+          schema:
+            type: string
+        "404":
+          description: Not Found
+          schema:
+            type: string
+      security:
+      - BearerAuth: []
+      summary: Delete product
+      tags:
+      - Products
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: Product ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Product payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.Product'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            type: string
+      security:
+      - BearerAuth: []
+      summary: Update product
+      tags:
+      - Products
+  /register:
+    post:
+      consumes:
+      - application/json
+      description: Creates a new shop and its first user. Returns JWT.
+      parameters:
+      - description: Register payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.RegisterRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.AuthResponse'
+        "400":
+          description: Bad Request
+          schema:
+            type: string
+      summary: Register shop and first user
+      tags:
+      - Auth
+  /reports/dashboard:
+    get:
+      description: Returns total sales, expenses, net profit, and low-stock items
+        (SuperAdmin only)
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.DashboardResponse'
+      security:
+      - BearerAuth: []
+      summary: Dashboard report
+      tags:
+      - Reports
+  /transactions:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/handlers.Transaction'
+            type: array
+      security:
+      - BearerAuth: []
+      summary: List transactions
+      tags:
+      - Transactions
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Transaction payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.TransactionRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.IDResponse'
+        "400":
+          description: Bad Request
+          schema:
+            type: string
+      security:
+      - BearerAuth: []
+      summary: Create transaction
+      tags:
+      - Transactions
+  /users:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/handlers.UserResponse'
+            type: array
+      security:
+      - BearerAuth: []
+      summary: List users (SuperAdmin only)
+      tags:
+      - Users
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: User payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.CreateUserRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.UserResponse'
+        "400":
+          description: Bad Request
+          schema:
+            type: string
+      security:
+      - BearerAuth: []
+      summary: Create user (SuperAdmin only)
+      tags:
+      - Users
+securityDefinitions:
+  BearerAuth:
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"
